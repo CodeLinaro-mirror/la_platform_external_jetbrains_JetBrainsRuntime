@@ -29,3 +29,4 @@ src/java.desktop/windows/fonts/GoogleSansCode-Regular.ttf
 src/java.desktop/windows/fonts/GoogleSansCode-SemiBold.ttf
 src/java.desktop/windows/fonts/GoogleSansCode-SemiBoldItalic.ttf
 src/java.desktop/windows/fonts/GoogleSansCode_LICENSE.txt
+src/java.desktop/windows/native/libawt/windows/Devices.cpp

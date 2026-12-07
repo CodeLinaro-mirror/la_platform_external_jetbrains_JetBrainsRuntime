@@ -12057,3 +12057,29 @@ index 5d6f71ca43b..00000000000
 -DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 -FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 -OTHER DEALINGS IN THE FONT SOFTWARE.
+diff --git a/src/java.desktop/windows/native/libawt/windows/Devices.cpp b/src/java.desktop/windows/native/libawt/windows/Devices.cpp
+index 3af46dd7efe..498b25cab50 100644
+--- a/src/java.desktop/windows/native/libawt/windows/Devices.cpp
++++ b/src/java.desktop/windows/native/libawt/windows/Devices.cpp
+@@ -105,20 +105,7 @@ static BOOL IsValidMonitor(HMONITOR hMon)
+         return FALSE;
+     }
+ 
+-    // AndroidStudio (b/371006595, b/593634205, JDK-8336862) Allow "WinDisc" monitor for non-interactive session.
+-    //
+-    // Device context for actual display only becomes available after login, and automatic tests we run in headless mode
+-    // only have access to "WinDisc" and compatible device context
+-    //
+-    // https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-createdcw
+-    // https://learn.microsoft.com/en-us/answers/questions/515606/windows-service-not-detecting-multiple-monitors-(c
+-    // https://github.com/openjdk/jdk/pull/17614
+-    HDC hDC;
+-    if (wcscmp(mieInfo.szDevice, L"WinDisc") == 0) {
+-        hDC = CreateDC(TEXT("DISPLAY"), NULL, NULL, NULL);
+-    } else {
+-        hDC = CreateDC(mieInfo.szDevice, NULL, NULL, NULL);
+-    }
++    HDC hDC = CreateDC(mieInfo.szDevice, NULL, NULL, NULL);
+     if (NULL == hDC) {
+         J2dTraceLn(J2D_TRACE_INFO,
+                    "Devices::IsValidMonitor: CreateDC failed for monitor with handle %p, device: %S",
